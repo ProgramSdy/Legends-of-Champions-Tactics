@@ -1,5 +1,7 @@
 # Stage 5.3 Batch C2 — RELEASE-005 preparation
 
+**Final local result, 2026-11-29 AEDT:** `RELEASE-005-b06a2df2` is prepared, independently approved for release integrity, and awaiting Owner Batch C2 acceptance. Its annotated tag and GitHub `main` both resolve to `b06a2df253e157b52f2b348b2948432429508b31`. The local archive is `/Users/daoyu/git_project/LoCT-Releases/RELEASE-005-b06a2df2.tar.gz` (354,106,038 bytes), SHA256 `17aa277abc34f4de27b3514e9cb5c8638753d3c45efe34e63267a91d11dba7e1`; checksum, gzip integrity, fresh extraction and Public artifact verifier passed. The adjacent manifest and release notes hold exact package details. This final report update is **after** the immutable tagged release commit and is not part of that package. The two unrelated Funding files remain untracked and untouched. No Production access or C3 execution occurred.
+
 **Status:** Owner authorized local release preparation on 2026-11-29 AEDT after formally accepting Batch C1. This report records the candidate and the separately gated Batch C3 procedure. It does **not** authorize or record Production access, migration, deployment, telemetry enablement, performance testing or Public Alpha launch. Stop at Batch C2 Owner acceptance.
 
 ## Frozen scope and validation

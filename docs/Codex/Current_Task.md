@@ -1,5 +1,7 @@
 # Current Task
 
+**Stage 5.3 Batch C2 — RELEASE-005 PREPARED; OWNER ACCEPTANCE PENDING, 2026-11-29 AEDT.** The frozen release source is commit `b06a2df253e157b52f2b348b2948432429508b31`, annotated tag `RELEASE-005-b06a2df2`, both verified on GitHub. The clean-tag, allowlisted, default-off Public archive and its verified SHA256/manifest/notes are in the local `LoCT-Releases` store. Focused validation and final independent release-integrity review passed; the C2 report below records the exact evidence and proposed C3 gates. This final status entry is documentation-only and does not change the release tag/package. **Stop for Owner acceptance; no Production access, migration, deployment, telemetry enablement or C3 test is authorized.**
+
 **Owner release-tree decision:** The unrelated Funding PDF and Google Docs pointer are excluded from the RELEASE-005 commit and archive and left untouched locally. Any earlier pending-decision wording below is superseded.
 
 **Current Owner decision:** Batch C1 is formally accepted and closed. Its older pending-acceptance checkpoint below is retained as historical evidence and is superseded by the C2 authorization. C2 must stop at its own Owner acceptance gate; C3 is not authorized.
