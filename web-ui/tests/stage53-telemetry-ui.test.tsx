@@ -6,6 +6,15 @@ import { ManualDialog } from "@/components/manual/ManualDialog";
 import { TelemetryProvider, useTelemetry } from "@/components/telemetry/TelemetryProvider";
 import { configuredFeedbackUrl } from "@/lib/telemetry";
 
+const publicSessionMock = vi.hoisted(() => ({
+  phase: "development" as "development" | "loading" | "anonymous" | "unconfirmed" | "authenticated",
+}));
+
+vi.mock("@/components/session/PublicSessionProvider", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/components/session/PublicSessionProvider")>();
+  return { ...actual, usePublicSession: () => ({ phase: publicSessionMock.phase }) };
+});
+
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
 }));
@@ -39,6 +48,7 @@ function HomeOnRender() {
 }
 
 beforeEach(() => {
+  publicSessionMock.phase = "development";
   const values = new Map<string, string>();
   Object.defineProperty(window, "localStorage", {
     configurable: true,
@@ -63,6 +73,61 @@ afterEach(() => {
 });
 
 describe("Stage 5.3 bounded frontend telemetry", () => {
+  it("waits for Public session readiness before posting, then captures without interaction", async () => {
+    vi.stubEnv("NEXT_PUBLIC_TELEMETRY_ENABLED", "true");
+    publicSessionMock.phase = "loading";
+    const request = vi.spyOn(globalThis, "fetch").mockImplementation(async () => accepted());
+    const view = render(<TelemetryProvider><TelemetryHarness /></TelemetryProvider>);
+    await act(async () => { await Promise.resolve(); });
+    expect(request).not.toHaveBeenCalled();
+
+    publicSessionMock.phase = "authenticated";
+    view.rerender(<TelemetryProvider><TelemetryHarness /></TelemetryProvider>);
+    await waitFor(() => expect(request).toHaveBeenCalledTimes(1));
+    const event = JSON.parse(String(request.mock.calls[0]?.[1]?.body)) as { eventType: string };
+    expect(event.eventType).toBe("landing_view");
+  });
+
+  it("captures an anonymous visitor after the Public session probe settles", async () => {
+    vi.stubEnv("NEXT_PUBLIC_TELEMETRY_ENABLED", "true");
+    publicSessionMock.phase = "loading";
+    const request = vi.spyOn(globalThis, "fetch").mockImplementation(async () => accepted());
+    const view = render(<TelemetryProvider><TelemetryHarness /></TelemetryProvider>);
+    await act(async () => { await Promise.resolve(); });
+    expect(request).not.toHaveBeenCalled();
+
+    publicSessionMock.phase = "anonymous";
+    view.rerender(<TelemetryProvider><TelemetryHarness /></TelemetryProvider>);
+    await waitFor(() => expect(request).toHaveBeenCalledTimes(1));
+    const event = JSON.parse(String(request.mock.calls[0]?.[1]?.body)) as { eventType: string };
+    expect(event.eventType).toBe("landing_view");
+  });
+
+  it("does not duplicate the initial observation across repeated ready reloads", async () => {
+    vi.stubEnv("NEXT_PUBLIC_TELEMETRY_ENABLED", "true");
+    publicSessionMock.phase = "authenticated";
+    const request = vi.spyOn(globalThis, "fetch").mockImplementation(async () => accepted());
+    const first = render(<TelemetryProvider><TelemetryHarness /></TelemetryProvider>);
+    await waitFor(() => expect(request).toHaveBeenCalledTimes(1));
+    first.unmount();
+    render(<TelemetryProvider><TelemetryHarness /></TelemetryProvider>);
+    await act(async () => { await Promise.resolve(); });
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(request.mock.calls.filter(([, init]) => {
+      const body = JSON.parse(String(init?.body)) as { eventType?: string };
+      return body.eventType === "landing_view";
+    })).toHaveLength(1);
+  });
+
+  it("keeps gameplay-side telemetry failure best effort after readiness", async () => {
+    vi.stubEnv("NEXT_PUBLIC_TELEMETRY_ENABLED", "true");
+    publicSessionMock.phase = "anonymous";
+    const request = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("telemetry offline"));
+    render(<TelemetryProvider><TelemetryHarness /></TelemetryProvider>);
+    await waitFor(() => expect(request).toHaveBeenCalledTimes(1));
+    expect(() => fireEvent.click(screen.getByRole("button", { name: "Home" }))).not.toThrow();
+  });
+
   it("is completely inert when the explicit frontend collection flag is absent", () => {
     const request = vi.spyOn(globalThis, "fetch");
     render(<TelemetryProvider><TelemetryHarness /></TelemetryProvider>);

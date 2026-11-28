@@ -9,6 +9,7 @@ import {
   useRef,
   type ReactNode,
 } from "react";
+import { usePublicSession } from "@/components/session/PublicSessionProvider";
 import {
   TELEMETRY_ACTIVITY_PERSIST_MS,
   TELEMETRY_ACTIVITY_THROTTLE_MS,
@@ -174,6 +175,12 @@ function eventFor(
 
 export function TelemetryProvider({ children }: { children: ReactNode }) {
   const enabled = telemetryCollectionEnabled();
+  const { phase: publicSessionPhase } = usePublicSession();
+  // In Public mode, an authenticated hard reload restores the CSRF token from
+  // /sessions/current.  Wait for that read-only bootstrap to settle before an
+  // unsafe telemetry POST.  Anonymous visitors still begin telemetry as soon
+  // as the same probe establishes that no player session exists.
+  const deliveryReady = publicSessionPhase !== "loading";
   const runtimeRef = useRef<RuntimeState | null>(null);
 
   const ensureRuntime = useCallback(() => {
@@ -199,7 +206,7 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const recordHomeView = useCallback(() => {
-    if (!enabled) return;
+    if (!enabled || !deliveryReady) return;
     const runtime = ensureRuntime();
     sendLanding(runtime);
     if (runtime.session.homeAcknowledged) return;
@@ -209,10 +216,10 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
       runtime.session.homeAcknowledged = true;
       safeWrite(SESSION_KEY, runtime.session);
     });
-  }, [enabled, ensureRuntime, sendLanding]);
+  }, [deliveryReady, enabled, ensureRuntime, sendLanding]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !deliveryReady) return;
     const initial = ensureRuntime();
     sendLanding(initial);
 
@@ -254,7 +261,7 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("error", onError);
       window.removeEventListener("unhandledrejection", onUnhandledRejection);
     };
-  }, [enabled, ensureRuntime, sendLanding]);
+  }, [deliveryReady, enabled, ensureRuntime, sendLanding]);
 
   const value = useMemo<TelemetryContextValue>(
     () => enabled ? { enabled: true, recordHomeView } : DISABLED_CONTEXT,

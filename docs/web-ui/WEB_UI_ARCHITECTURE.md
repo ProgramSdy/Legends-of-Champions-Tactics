@@ -599,6 +599,14 @@ revalidation, not mutation replay. Near expiry, a bounded explicit POST may
 refresh the session. BroadcastChannel communicates invalidation/changes
 between tabs without broadcasting secrets.
 
+The optional, default-off `TelemetryProvider` is nested under
+`PublicSessionProvider`. On a Public hard reload it waits for the read-only
+session bootstrap to leave `loading` before sending its first landing/home
+observation: authenticated delivery uses the restored in-memory CSRF token,
+while anonymous delivery follows the no-session result. The persisted event
+ID and backend deduplication prevent duplicate records across reloads. No
+telemetry response gates navigation, save, battle, or reward operations.
+
 The five Public slots and active profile are backend-owned. Public Stage/Arena
 battle launch, state, preview, command, Resign, and durable receipt all use
 owner-bound routes. Resign navigation waits for server confirmation; an

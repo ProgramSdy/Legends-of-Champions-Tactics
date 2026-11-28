@@ -1,6 +1,6 @@
 # Stage 5.3 Batch B — local P0 telemetry implementation
 
-**Status:** Implementation and independent review complete; Owner acceptance pending. This is a local-development deliverable, **not** a Production release, live migration, or authorization to collect Public telemetry. The authoritative 12-KPI definitions remain in the [Marketing telemetry plan](https://docs.google.com/document/d/1xcaV9ynYNIVsbWzD3NrUCZGcdsIi1JTwMUwdnf6LnlU).
+**Status:** **Owner accepted / Batch B closed, 2026-11-28 AEDT.** This remains a local-development deliverable, **not** a Production release, live migration, or authorization to collect Public telemetry. The subsequent [Batch C1 local validation report](Stage_5_3_Batch_C1_Validation_Report.md) records the real-browser journey, extended RELEASE-004 rehearsal and one authenticated-reload telemetry-capture finding. The authoritative 12-KPI definitions remain in the [Marketing telemetry plan](https://docs.google.com/document/d/1xcaV9ynYNIVsbWzD3NrUCZGcdsIi1JTwMUwdnf6LnlU).
 
 ## Delivered boundary
 
