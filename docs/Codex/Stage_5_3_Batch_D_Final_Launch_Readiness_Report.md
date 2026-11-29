@@ -1,6 +1,8 @@
 # Stage 5.3 Batch D — Final Launch Readiness Review
 
-**Date:** 2026-11-29 AEDT. **Decision status:** evidence review and Stage 5 closure recommendation independently approved; final Owner acceptance pending. This is a documentation review, not a new test, Production operation, telemetry activation or Public Alpha launch approval. The Owner formally accepted and closed Batch C3 before this review.
+**Owner acceptance and Stage 5 closure, 2026-11-29 AEDT:** The Owner formally accepted this assessment and independent review, closed Stage 5.3 Batch D and Stage 5.3, and marked the overall Stage 5 **Technically Ready / Completed**. `RELEASE-005-b06a2df2` is the accepted Production technical baseline. The evidence and accepted limitations below remain the preserved Stage 5 archive. This is **not** Public Alpha launch authorization; every Stage 6 prerequisite below remains open. Public telemetry remains disabled.
+
+**Date:** 2026-11-29 AEDT. **Decision status:** evidence review independently approved and formally Owner accepted; Stage 5 is closed as Technically Ready. This was a documentation review, not a new test, Production operation, telemetry activation or Public Alpha launch approval. The Owner formally accepted and closed Batch C3 before this review.
 
 ## Executive assessment
 
