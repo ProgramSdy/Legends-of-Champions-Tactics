@@ -1,6 +1,6 @@
 # Public HTTPS Deployment and Operations Runbook
 
-**Stage 5 formal closure, 2026-11-29 AEDT:** The Owner accepted Batch D and closed Stage 5 as **Technically Ready**. The accepted Production technical baseline remains `RELEASE-005-b06a2df2` under the Single-Release Strategy. The Stage 5 execution evidence below is preserved as a dated operational record; this documentation-only acceptance involved no new server check or change. Both Public telemetry gates remain disabled. [Stage 5 closure and Stage 6 open gates](../Codex/Stage_5_3_Batch_D_Final_Launch_Readiness_Report.md). Public Alpha launch is not authorized.
+**Current planning pointer, 2026-11-29 AEDT:** Stage 5 is Owner Accepted / Technically Ready, with `RELEASE-005-b06a2df2` the sole installed Production baseline under the Single-Release Strategy. The Owner accepted the [Stage 6 execution plan](../Codex/Stage_6_Execution_Plan.md) and authorized Marketing-led 6.1 preparation only; it does not authorize server access, telemetry activation or launch. Both Public collection gates remain off. Historical operation records below are preserved; the [Stage 5 Batch D report](../Codex/Stage_5_3_Batch_D_Final_Launch_Readiness_Report.md) holds verified results and accepted limits.
 
 **Owner acceptance update, 2026-11-29 AEDT:** The Stage 5.3 C3 Production state documented immediately below is **Owner Accepted / Closed**. Batch D is a documentation-only final launch-readiness review; its [current assessment](../Codex/Stage_5_3_Batch_D_Final_Launch_Readiness_Report.md) awaits independent review and final Stage 5 Owner acceptance. Public telemetry remains disabled and no Stage 6 launch is authorized. The C3 paragraph's earlier “Owner acceptance pending” label is a dated pre-acceptance snapshot, not the current gate.
 
@@ -38,7 +38,7 @@ Deployment results and live-host values in this runbook come from the Owner's 19
 | --- | --- |
 | GCE VM | `legends-of-champions-tactics-server`, `us-central1-a`, `e2-micro`, Ubuntu 24.04.5 LTS; external IPv4 `35.208.207.139` |
 | Public address | `loc-tactics.duckdns.org` (Duck DNS); HTTPS TCP 443, HTTP TCP 80 for ACME |
-| Release | Current `RELEASE-004-fe332708`, Git commit `fe332708`; preserved previous `RELEASE-003-db7f3395` |
+| Release | **Current:** sole installed `RELEASE-005-b06a2df2`, commit `b06a2df2`; previous RELEASE-004/003 archives and tags are retained locally, not installed alongside it |
 | Active pointer | `/opt/loct/current`; Python environment `/opt/loct/current/.venv`; web root `/opt/loct/current/web-ui` |
 | API | `loct-api.service`, `/etc/systemd/system/loct-api.service`, FastAPI/Uvicorn on `127.0.0.1:8001`, user `loct` |
 | Web | `loct-web.service`, `/etc/systemd/system/loct-web.service`, Vinext on `127.0.0.1:3001`, user `loct` |

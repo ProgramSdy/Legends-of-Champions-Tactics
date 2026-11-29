@@ -2,9 +2,9 @@
 
 This folder is the shared project documentation space for the project owner, ChatGPT, and Codex.
 
-**Current status, 2026-11-29 AEDT:** Stage 5 is **Owner Accepted / Closed / Technically Ready** with `RELEASE-005-b06a2df2` as the accepted Production technical baseline. Its reports and validation evidence remain in place and are indexed by [Completed](Codex/Completed.md), the [Stage 5–6 Roadmap](Codex/Stage_5_and_6_Roadmap.md) and the [Batch D readiness report](Codex/Stage_5_3_Batch_D_Final_Launch_Readiness_Report.md). Stage 6 prerequisites are open, Public telemetry is off, and Public Alpha launch is not authorized. The next task is a separately assigned Planner-led Stage Update Documentation exercise; Stage 6 has not commenced.
+**Current status, 2026-11-29 AEDT:** Stage 5 is **Owner Accepted / Closed / Technically Ready** with immutable `RELEASE-005-b06a2df2` as the accepted Production technical baseline and `332d1649` as the Stage 5 documentation closure commit. Its evidence remains in [Completed](Codex/Completed.md) and the [Batch D readiness report](Codex/Stage_5_3_Batch_D_Final_Launch_Readiness_Report.md). The Owner accepted the [Stage 6 execution plan](Codex/Stage_6_Execution_Plan.md) and authorized **Stage 6.1 itch.io preparation only**, led by Marketing and coordinated separately. Public telemetry remains off; no recruitment, Production activation or Public Alpha publication is authorized.
 
-Current release/launch sequence: [Stage 5–6 Roadmap](Codex/Stage_5_and_6_Roadmap.md). Historical Stage 5.1 combined deployment/rollback plans retain their dated evidence, but the Owner now separates deployment (5.1), rollback/redeployment (5.2), final launch review (5.3), and Public Alpha launch (Stage 6).
+Current release/launch sequence: [Stage 6 execution plan](Codex/Stage_6_Execution_Plan.md), with [Stage 5–6 Roadmap](Codex/Stage_5_and_6_Roadmap.md) retained as the stage-boundary and historical record.
 
 ## Start Here
 

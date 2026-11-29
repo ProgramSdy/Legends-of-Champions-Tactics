@@ -1,8 +1,8 @@
 # Technical Architecture
 
-## Stage 5.3 telemetry implementation boundary
+## Current release and telemetry boundary — 2026-11-29 AEDT
 
-The Owner accepted Batch A telemetry findings and approved local Batch B P0 implementation. [Pre-Alpha Telemetry Architecture](Pre_Alpha_Telemetry_Architecture.md) describes the approved boundary and local implementation; it is **not deployed RELEASE-004 behavior**. The additive sidecar reuses Public identity/battle authority, keeps 30-minute analytics sessions separate from authentication sessions, provides restricted exports, and isolates telemetry failure from gameplay transactions. Public collection stays default-off pending privacy and launch approval. Feedback is only a non-intrusive external Game Manual link; Stage 6 owns its destination and channels. No live migration, Public enablement or release is authorized by Batch B.
+Stage 5 is Owner Accepted / Technically Ready. The accepted Production technical baseline is immutable `RELEASE-005-b06a2df2`; the additive telemetry schema revision 1 was deployed after protected backup, but **both Public collection gates remain off** and no Production telemetry event was collected during Stage 5 validation. [Pre-Alpha Telemetry Architecture](Pre_Alpha_Telemetry_Architecture.md) describes the implemented sidecar, isolated validation and current release boundary. The optional external Feedback & Bug Report link is in the shared Game Manual and remains hidden without an approved HTTPS URL. The Owner accepted the [Stage 6 execution plan](../Codex/Stage_6_Execution_Plan.md) and authorized Marketing-led 6.1 preparation only. Privacy/consent, final retention, operator and test-account decisions, an immutable enabled build, controlled activation and enabled-performance evidence remain open; no Public Alpha launch is authorized. Dated RELEASE-003 and RELEASE-004 passages below preserve historical topology and test results, not the current installed release.
 
 ## Structured Computer Battle Strategies
 
