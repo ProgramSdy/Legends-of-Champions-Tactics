@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import StartupPage from "@/app/page";
+import PrivacyPage from "@/app/privacy/page";
 import GamePage from "@/app/game/page";
 import AssetRegistryPage from "@/app/assets/page";
 import { UiAudioBoundary } from "@/components/audio/UiAudioBoundary";
@@ -29,6 +30,14 @@ describe("UI-011 startup and route boundaries", () => {
 
     const start = screen.getByRole("button", { name: /start game/i });
     expect(start).toBeVisible();
+    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
+  });
+
+  it("shows the privacy notice without requiring entry or acknowledgement", () => {
+    render(<PrivacyPage />);
+    expect(screen.getByRole("heading", { name: "Privacy Policy" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /back to game/i })).toHaveAttribute("href", "/");
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
   });
 
   it("routes Startup START GAME through the shared UI audio boundary", () => {

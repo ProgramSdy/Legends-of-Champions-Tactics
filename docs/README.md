@@ -1,5 +1,7 @@
 # Legends of Champions Tactics — Documentation Hub
 
+**Stage 6 technical update, 2026-12-03:** The Owner separately authorized Batch A minimum launch preparation. A local Start Screen privacy link/notice and uninstalled retention-operation templates are prepared; existing restricted telemetry and conditional feedback controls are reused. Privacy contact/consent, Production internal-account classification, operator access and 30-day log configuration remain open for Batch B. No new release, Production change, telemetry activation or Public Alpha launch occurred. The dated 2026-11-29 status below is historical.
+
 This folder is the shared project documentation space for the project owner, ChatGPT, and Codex.
 
 **Current status, 2026-11-29 AEDT:** Stage 5 is **Owner Accepted / Closed / Technically Ready** with immutable `RELEASE-005-b06a2df2` as the accepted Production technical baseline and `332d1649` as the Stage 5 documentation closure commit. Its evidence remains in [Completed](Codex/Completed.md) and the [Batch D readiness report](Codex/Stage_5_3_Batch_D_Final_Launch_Readiness_Report.md). The Owner accepted the [Stage 6 execution plan](Codex/Stage_6_Execution_Plan.md) and authorized **Stage 6.1 itch.io preparation only**, led by Marketing and coordinated separately. Public telemetry remains off; no recruitment, Production activation or Public Alpha publication is authorized.

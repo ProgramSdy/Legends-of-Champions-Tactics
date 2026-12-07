@@ -26,6 +26,15 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .startup-action:hover:not(:active) { border-color: #e2bd73; color: #fff9e9; filter: brightness(1.13); box-shadow: inset 0 1px 0 #f5deb46b, inset 0 -5px 10px #000b, 0 10px 28px #000d, 0 0 12px #6f5bc340; translate: -50% calc(-50% - 2px); }
 .startup-action:hover:active, .startup-action:active { border-color: #e2bd73; color: #fff9e9; filter: brightness(.9); translate: -50% calc(-50% + 1px); box-shadow: inset 0 4px 10px #000d, 0 4px 12px #000c; transition: none; }
 .startup-action:focus-visible { outline: 3px solid #f7e6bd; outline-offset: 5px; }
+.startup-footer { position: absolute; right: clamp(14px, 2vw, 32px); bottom: clamp(12px, 2vh, 24px); z-index: 2; }
+.startup-footer a { color: #e8d4aa; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 4px #000; }
+.startup-footer a:hover { color: #fff2cb; }
+.privacy-page { height: 100svh; overflow: auto; padding: clamp(24px, 5vw, 72px); background: linear-gradient(145deg, #101a28, #05070b 65%); }
+.privacy-content { width: min(760px, 100%); margin: 0 auto; color: #e2e1dc; line-height: 1.6; }
+.privacy-content h1, .privacy-content h2 { color: #f2d18a; font-family: Georgia, "Times New Roman", serif; }
+.privacy-content h1 { font-size: clamp(32px, 5vw, 48px); }
+.privacy-content h2 { margin-top: 28px; font-size: 22px; }
+.privacy-content a { color: #f2d18a; }
 
 .startup-dialog-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: auto; padding: clamp(14px, 3vw, 40px); background: #020308dc; backdrop-filter: blur(5px); }
 .startup-dialog { width: min(980px, 100%); max-height: calc(100svh - 28px); overflow: auto; padding: clamp(24px, 4vw, 46px); border: 1px solid #bc914b; background: radial-gradient(circle at 50% 0, #242035, #0a0d13 48%, #06080c); box-shadow: 0 24px 80px #000, inset 0 0 35px #ba80331c; color: #eee5d5; text-align: center; }

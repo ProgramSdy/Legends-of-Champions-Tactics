@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   createSaveSlot,
@@ -286,6 +287,9 @@ export function StartupScreen() {
         <button ref={startRef} className="startup-action" type="button" onClick={openStartupMenu}>
           <span>START GAME</span>
         </button>
+        <footer className="startup-footer">
+          <Link href="/privacy">Privacy Policy</Link>
+        </footer>
       </div>
 
       {view !== "closed" ? (

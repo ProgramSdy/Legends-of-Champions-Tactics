@@ -1,0 +1,12 @@
+[Unit]
+Description=LoCT bounded raw telemetry retention cleanup
+After=loct-api.service
+
+[Service]
+Type=oneshot
+User=loct
+Group=loct
+WorkingDirectory=/opt/loct/current
+# Replace the UID with the verified numeric UID of the dedicated operator.
+Environment=LOCT_TELEMETRY_OPERATOR_UIDS=REPLACE_WITH_LOCT_UID
+ExecStart=/opt/loct/current/.venv/bin/python -m battle_api.telemetry_ops prune --database /var/lib/loct/public/player.sqlite3 --retention-days 90 --batch-size 500 --max-batches 10 --execute

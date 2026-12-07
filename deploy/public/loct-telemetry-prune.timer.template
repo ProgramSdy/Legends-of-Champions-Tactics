@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily LoCT raw telemetry retention cleanup
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 UTC
+Persistent=true
+RandomizedDelaySec=0
+Unit=loct-telemetry-prune.service
+
+[Install]
+WantedBy=timers.target
