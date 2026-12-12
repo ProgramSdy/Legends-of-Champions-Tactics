@@ -23,6 +23,7 @@ import type {
 import { AssetImage } from "./AssetImage";
 import { BattleScreen } from "./BattleScreen";
 import { TeamBuilder } from "./TeamBuilder";
+import { useTemporaryProgress } from "@/components/session/ProgressPersistenceContext";
 
 type ArenaResources = {
   arena: ArenaStateResponse;
@@ -110,6 +111,7 @@ export function ArenaRunExperience({
   showEngineeringReadout?: boolean;
 }) {
   const router = useRouter();
+  const temporaryProgress = useTemporaryProgress();
   const [resources, setResources] = useState<ArenaResources | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -125,7 +127,7 @@ export function ArenaRunExperience({
       .then(([arena, roster, progression]) => {
         if (!current) return;
         if (arena.profileId !== progression.profileId) {
-          throw new Error("Arena and progression belong to different active save slots.");
+          throw new Error("Arena and progression belong to different profiles.");
         }
         setResources({
           arena,
@@ -298,7 +300,9 @@ export function ArenaRunExperience({
       ) : showCompletionAcknowledgement ? (
             <section className="arena-completed" aria-labelledby="arena-completed-heading">
               <small>RUN COMPLETE</small><h2 id="arena-completed-heading">Twelve victories secured</h2>
-              <p>Your completed run is safely recorded in the active save slot.</p>
+              <p>{temporaryProgress
+                ? "Your completed run remains available only for this temporary Demo session."
+                : "Your completed run is safely recorded in the active save slot."}</p>
               <button type="button" onClick={() => router.replace("/stages")}>OK</button>
             </section>
       ) : showSquadBuilder ? (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { resolveEnabledStage } from "@/components/stages/stage-config";
@@ -22,6 +22,7 @@ import type {
   TrioFormationId,
 } from "@/lib/battle/types";
 import { AssetImage } from "./AssetImage";
+import { useTemporaryTeamConfiguration } from "@/components/session/TemporaryTeamConfigurationContext";
 
 interface TeamBuilderBaseProps {
   roster: HeroDefinitionSummary[];
@@ -270,21 +271,45 @@ export function TeamBuilder(props: TeamBuilderProps) {
     return roster.filter((hero) => availableIds.has(hero.definitionId));
   }, [props.availableDefinitionIds, roster]);
   const initialBattleSize = structuredBattle?.battleSize ?? 1;
+  const temporaryTeamKey = props.mode === "structured"
+    ? `stage.${props.stage.stageId}.${props.battle.id}.${structuredMode}`
+    : props.mode === "arena-run"
+      ? `arena.${props.node.nodeIndex}`
+      : `free.${selectedStage.id}.${initialBattleSize}`;
+  const temporaryTeams = useTemporaryTeamConfiguration(temporaryTeamKey);
+  const rememberedTeam = temporaryTeams?.read(temporaryTeamKey);
   const [battleSize, setBattleSize] = useState<BattleSize>(initialBattleSize);
-  const [playerTeam, setPlayerTeam] = useState<string[]>(Array(initialBattleSize).fill(""));
+  const [playerTeam, setPlayerTeam] = useState<string[]>(() => rememberedTeam?.playerTeam.length === initialBattleSize
+    ? [...rememberedTeam.playerTeam]
+    : Array(initialBattleSize).fill(""));
   const [activePlayerSlot, setActivePlayerSlot] = useState(0);
   const [activeEnemySlot, setActiveEnemySlot] = useState(0);
   const [activeTeamSide, setActiveTeamSide] = useState<"player" | "enemy">("player");
   const [enemyCompositionMode, setEnemyCompositionMode] = useState<EnemyCompositionMode>(structuredBattle ? "specified" : "random");
   const [enemyTeam, setEnemyTeam] = useState<string[]>(structuredBattle ? [...structuredBattle.enemyDefinitionIds] : Array(1).fill(""));
   const [enemyControlMode, setEnemyControlMode] = useState<EnemyControlMode>("computer");
-  const [playerDuoFormation, setPlayerDuoFormation] = useState<DuoFormationId>("front-rear");
+  const [playerDuoFormation, setPlayerDuoFormation] = useState<DuoFormationId>(rememberedTeam?.playerDuoFormation ?? "front-rear");
   const [enemyDuoFormation, setEnemyDuoFormation] = useState<DuoFormationId>("front-rear");
-  const [playerTrioFormation, setPlayerTrioFormation] = useState<TrioFormationId>("one-front-two-rear");
+  const [playerTrioFormation, setPlayerTrioFormation] = useState<TrioFormationId>(rememberedTeam?.playerTrioFormation ?? "one-front-two-rear");
   const [enemyTrioFormation, setEnemyTrioFormation] = useState<TrioFormationId>("one-front-two-rear");
   const [seedText, setSeedText] = useState("");
   const [selectedFaculty, setSelectedFaculty] = useState("All");
   const [matrixPage, setMatrixPage] = useState(0);
+  const temporaryTeamKeyRef = useRef(temporaryTeamKey);
+
+  useEffect(() => {
+    if (temporaryTeamKeyRef.current !== temporaryTeamKey) {
+      temporaryTeamKeyRef.current = temporaryTeamKey;
+      const next = temporaryTeams?.read(temporaryTeamKey);
+      setPlayerTeam(next?.playerTeam.length === initialBattleSize
+        ? [...next.playerTeam]
+        : Array(initialBattleSize).fill(""));
+      setPlayerDuoFormation(next?.playerDuoFormation ?? "front-rear");
+      setPlayerTrioFormation(next?.playerTrioFormation ?? "one-front-two-rear");
+      return;
+    }
+    temporaryTeams?.write(temporaryTeamKey, { playerTeam, playerDuoFormation, playerTrioFormation });
+  }, [initialBattleSize, playerDuoFormation, playerTeam, playerTrioFormation, temporaryTeamKey, temporaryTeams]);
 
   const resize = (team: string[], size: BattleSize) =>
     Array.from({ length: size }, (_, index) => team[index] ?? "");

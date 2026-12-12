@@ -9,6 +9,7 @@ import type { HeroGalleryDefinition, HeroSkillInventoryItem } from "@/lib/battle
 import { heroGalleryContent } from "@/lib/manual/heroGalleryContent";
 import type { HeroGallerySkillContent } from "@/lib/manual/heroGalleryContentTypes";
 import { buildSkillReferenceRows } from "@/lib/manual/heroGalleryPresentation";
+import { useTemporaryProgress } from "@/components/session/ProgressPersistenceContext";
 
 type State = { heroes: HeroGalleryDefinition[]; owned: Set<string> | null; error: string | null };
 type SkillTab = "active" | "passive";
@@ -102,6 +103,7 @@ export function SkillReferenceCard({ skill, content }: { skill: HeroSkillInvento
 }
 
 export function HeroGalleryExperience({ embedded = false, onBackToManual }: HeroGalleryExperienceProps = {}) {
+  const temporaryProgress = useTemporaryProgress();
   const [state, setState] = useState<State>({ heroes: [], owned: null, error: null });
   const [faculty, setFaculty] = useState("All");
   const [selected, setSelected] = useState<string | null>(null);
@@ -138,13 +140,13 @@ export function HeroGalleryExperience({ embedded = false, onBackToManual }: Hero
   const ownershipCopy = !hero
     ? null
     : state.owned === null
-      ? "Ownership unavailable without an active save slot."
+      ? temporaryProgress ? "Ownership unavailable for this Demo session." : "Ownership unavailable without an active save slot."
       : state.owned.has(hero.definitionId)
         ? null
         : hero.unlockSource?.kind === "stageReward"
           ? `Locked · Reward from ${hero.unlockSource.stageDisplayName}, Battle ${hero.unlockSource.battleIndex}.`
           : hero.unlockSource?.kind === "starter"
-            ? "Starter definition for a new save slot."
+            ? temporaryProgress ? "Starter definition for a new Demo session." : "Starter definition for a new save slot."
             : "Locked · No current unlock route.";
 
   function onSkillTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {

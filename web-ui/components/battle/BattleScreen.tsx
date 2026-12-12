@@ -22,6 +22,7 @@ import { useBattlePresentationConfig } from "@/lib/battle/presentationConfig";
 import { isAuditedPreviewSkill, useBattlePreview } from "@/lib/battle/useBattlePreview";
 import { useBattleAudio } from "@/lib/audio/battleAudio";
 import { ViewportBoundOverlay } from "./ViewportBoundOverlay";
+import { useTemporaryProgressFullGameUrl } from "@/components/session/ProgressPersistenceContext";
 
 const logGlyph: Record<BattleEventType, string> = {
   battleStarted: "◆", roundStarted: "◎", turnStarted: "▶", skillStarted: "✦",
@@ -512,6 +513,7 @@ interface BattleScreenProps {
 type EntryCountdown = 3 | 2 | 1 | "start" | null;
 
 export function BattleScreen({ provider, mockDemos, mode = "mock", backgroundImage, entryCountdownStepMs, onBattleComplete, completionActionLabel, onReturnToBuilder, onResign, showEngineeringReadout = false, enableDebugAutoBattle = false }: BattleScreenProps) {
+  const temporaryProgressFullGameUrl = useTemporaryProgressFullGameUrl();
   const mountedBackground = backgroundImage ?? BATTLE_BACKGROUND;
   const presentationConfig = useBattlePresentationConfig();
   const battlefieldRef = useRef<HTMLElement>(null);
@@ -541,6 +543,7 @@ export function BattleScreen({ provider, mockDemos, mode = "mock", backgroundIma
   const statsTriggerRef = useRef<HTMLButtonElement | null>(null);
   const logListRef = useRef<HTMLOListElement>(null);
   const completionButtonRef = useRef<HTMLButtonElement>(null);
+  const completionFullGameLinkRef = useRef<HTMLAnchorElement>(null);
   const manualTriggerRef = useRef<HTMLButtonElement>(null);
   const autoRequestRevisionRef = useRef<number | null>(null);
   const autoRequestInFlightRef = useRef(false);
@@ -973,7 +976,13 @@ export function BattleScreen({ provider, mockDemos, mode = "mock", backgroundIma
             onKeyDown={(event) => {
               if (event.key === "Tab") {
                 event.preventDefault();
-                completionButtonRef.current?.focus();
+                if (!completionFullGameLinkRef.current) {
+                  completionButtonRef.current?.focus();
+                } else if (document.activeElement === completionButtonRef.current) {
+                  completionFullGameLinkRef.current.focus();
+                } else {
+                  completionButtonRef.current?.focus();
+                }
               }
             }}>
             <span className="completion-crest" aria-hidden="true">★</span>
@@ -982,8 +991,17 @@ export function BattleScreen({ provider, mockDemos, mode = "mock", backgroundIma
             <p>The Python battle engine has declared the final result.</p>
             {completionError ? <p className="completion-error" role="alert">{completionError}</p> : null}
             <button data-audio-feedback="interactive" ref={completionButtonRef} type="button" onClick={() => void completeBattle()} disabled={completionPending}>
-              {completionPending ? "SAVING PROGRESS…" : completionError ? "RETRY SAVE" : completionLabel}
+              {completionPending
+                ? temporaryProgressFullGameUrl ? "UPDATING SESSION…" : "SAVING PROGRESS…"
+                : completionError ? temporaryProgressFullGameUrl ? "RETRY UPDATE" : "RETRY SAVE" : completionLabel}
             </button>
+            {temporaryProgressFullGameUrl ? <a
+              ref={completionFullGameLinkRef}
+              className="completion-full-game-link"
+              href={temporaryProgressFullGameUrl}
+              target="_top"
+              rel="noopener noreferrer"
+            >PLAY FULL GAME</a> : null}
           </section>
         </div>
       )}

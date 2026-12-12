@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { StartupSplash } from "./StartupSplash";
 import {
   createSaveSlot,
   fetchSaveSlots,
@@ -18,9 +17,6 @@ import {
 } from "react";
 import { usePublicSession } from "@/components/session/PublicSessionProvider";
 import { isEngineeringMode } from "@/lib/releaseMode";
-
-const STARTUP_BACKGROUND = "/game-images/Game_Startup/Game_Startup_01.png";
-const GAME_LOGO = "/game-images/Game_Logo/Game_Logo_01.png";
 
 type StartupView = "closed" | "public-entry" | "enroll" | "recover" | "recovery-code" | "choices" | "new" | "load" | "overwrite";
 
@@ -261,36 +257,8 @@ export function StartupScreen() {
   };
 
   return (
-    <main className="startup-screen">
-      <Image
-        className="startup-background"
-        src={STARTUP_BACKGROUND}
-        alt=""
-        aria-hidden="true"
-        fill
-        priority
-        sizes="100vw"
-        unoptimized
-      />
-      <div className="startup-content">
-        <h1 className="startup-title">
-          <Image
-            className="startup-logo"
-            src={GAME_LOGO}
-            alt="Legends of Champions Tactics"
-            width={1536}
-            height={1024}
-            priority
-            unoptimized
-          />
-        </h1>
-        <button ref={startRef} className="startup-action" type="button" onClick={openStartupMenu}>
-          <span>START GAME</span>
-        </button>
-        <footer className="startup-footer">
-          <Link href="/privacy">Privacy Policy</Link>
-        </footer>
-      </div>
+    <>
+      <StartupSplash onStart={openStartupMenu} startRef={startRef} privacyHref="/privacy" />
 
       {view !== "closed" ? (
         <div className="startup-dialog-backdrop">
@@ -467,6 +435,6 @@ export function StartupScreen() {
           </section>
         </div>
       ) : null}
-    </main>
+    </>
   );
 }

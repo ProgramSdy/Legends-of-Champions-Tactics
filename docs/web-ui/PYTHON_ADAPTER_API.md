@@ -1,5 +1,20 @@
 # Python battle adapter and API
 
+## Demo-only local API boundary — Stage 6.1 WP2.1 Batch 2B
+
+`battle_api.demo_app:app` is a separate ASGI app exposing `/api/demo/v1`.
+`POST /sessions` issues a temporary bearer token; all later Demo routes
+require that token and the configured exact `Origin`. The isolated service
+offers stage, hero, progression, formation demonstration and Arena catalogues;
+stage/Arena battle create, snapshot, command, preview, resign and completion
+routes. Battle create, command and preview use the existing versioned
+`contractVersion: "1.0"` envelope expected by the shared client, while
+session issuance is Demo-specific. Stage completion is idempotent and only an
+authoritative friendly victory advances temporary progress. No Demo route
+accepts a Public player/session/save identity or writes player SQLite.
+This is a local implementation, not a deployed Public route. The exact route
+and startup/packaging steps are in the [Batch 2B report](../Codex/Stage_6_1_WP2_1_Batch_2B_Implementation_Report.md).
+
 ## Stage 5.3 local telemetry boundary
 
 Public telemetry is **disabled by default**. It requires both backend

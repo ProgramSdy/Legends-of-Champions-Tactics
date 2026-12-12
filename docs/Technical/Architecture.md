@@ -1,5 +1,25 @@
 # Technical Architecture
 
+**Demo deployment boundary, 2026-12-11:** The Batch 3A Demo API now runs on the existing VM as independent `loct-demo-api.service` on loopback 8002, routed by Nginx at `/api/demo/v1/`. It uses process-memory anonymous sessions and version-matched RELEASE-005 engine/runtime files, with its own release pointer and limits; no Public player database or Full service switch is involved. The separate static itch.io ZIP is built for the approved HTTPS host but is not uploaded. The allowed itch.io HTML origin is provisional until Batch 3B verification. See the [deployment report](../Codex/Stage_6_1_WP2_1_Batch_3A_Deployment_Report.md) and [runbook](Public_Deployment_Runbook.md).
+
+## Demo Edition local boundary — Stage 6.1 WP2.1 Batch 2B
+
+The Demo Edition is a separate static Vite build (`web-ui/demo-poc/`) that
+reuses the existing battle, Stage Map, Team Builder, Arena and Manual UI. Its
+transport maps the shared `/api/v1` client calls to the isolated
+`battle_api.demo_app:app` `/api/demo/v1` routes. It does not use the Public
+identity, save-slot or telemetry client. A newly issued opaque bearer token is
+kept only in page memory; reload starts a fresh Demo session. The API holds
+bounded, expiring, process-local progression, battle ownership and Arena
+state; team selections persist only in the current browser page's memory. It
+reuses the Python battle engine and authoritative stage,
+reward and Arena definitions; no Demo combat rules live in React. The Demo
+API is a distinct single-worker process and neither imports the Public app
+nor opens the Public player database. Local validation does not authorize a
+hosted deployment: an exact deployed Origin, proxy client-IP behavior,
+multi-worker/session strategy and actual itch.io iframe behavior remain
+Batch 3 gates. See the [Batch 2B report](../Codex/Stage_6_1_WP2_1_Batch_2B_Implementation_Report.md).
+
 ## Current release and telemetry boundary — 2026-11-29 AEDT
 
 Stage 5 is Owner Accepted / Technically Ready. The accepted Production technical baseline is immutable `RELEASE-005-b06a2df2`; the additive telemetry schema revision 1 was deployed after protected backup, but **both Public collection gates remain off** and no Production telemetry event was collected during Stage 5 validation. [Pre-Alpha Telemetry Architecture](Pre_Alpha_Telemetry_Architecture.md) describes the implemented sidecar, isolated validation and current release boundary. The optional external Feedback & Bug Report link is in the shared Game Manual and remains hidden without an approved HTTPS URL. The Owner accepted the [Stage 6 execution plan](../Codex/Stage_6_Execution_Plan.md) and authorized Marketing-led 6.1 preparation only. Privacy/consent, final retention, operator and test-account decisions, an immutable enabled build, controlled activation and enabled-performance evidence remain open; no Public Alpha launch is authorized. Dated RELEASE-003 and RELEASE-004 passages below preserve historical topology and test results, not the current installed release.
